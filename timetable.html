@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart Timetable</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #0a0a0a;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* MAIN CARD */
+.card {
+  width: 300px;
+  padding: 25px;
+  border-radius: 20px;
+  background: #111;
+  text-align: center;
+  box-shadow: 0 0 25px rgba(0,255,200,0.2);
+}
+
+/* SMALL IMAGE */
+.card img {
+  width: 100px;
+  margin-bottom: 15px;
+}
+
+/* TEXT */
+.day {
+  font-size: 16px;
+  color: #aaa;
+}
+
+.status {
+  font-size: 28px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.next {
+  font-size: 14px;
+  color: #ccc;
+  margin-top: 10px;
+}
+
+.time {
+  margin-top: 15px;
+  font-size: 12px;
+  color: #888;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <img id="icon" src="default.png">
+  <div class="day" id="day"></div>
+  <div class="status" id="current">Loading...</div>
+  <div class="next" id="next"></div>
+  <div class="time" id="time"></div>
+</div>
+
+<script>
+
+// TIMETABLE
+const timetable = {
+  1: [["9-10","PRP"],["10-11","AEC"],["11-12","AEC"],["12-1","EE&A"],["2-3","DE"],["3-4","CS"]],
+  2: [["9-10","AEC"],["10-11","CS"],["11-12","EE&A"],["12-1","EMTA"],["2-3","DE"],["3-4","DE"]],
+  3: [["9-10","DE"],["10-11","EE&A"],["11-12","CS"],["12-1","PRP"],["2-3","EMTA"],["3-4","EMTA"]],
+  4: [["9-10","EMTA"],["10-11","DE"],["11-12","AEC"],["12-1","PRP"]],
+  5: [["9-10","CS"],["10-11","AEC"],["11-12","DE"],["12-1","EMTA"],["2-3","CS"],["3-4","CS"]]
+};
+
+// ICONS (small images only)
+const icons = {
+  "CS": "cs.png",
+  "DE": "de.png",
+  "PRP": "prp.png",
+  "EMTA": "emta.png",
+  "AEC": "aec.png",
+  "EE&A": "eea.png",
+  "NO CLASS": "noclass.png"
+};
+
+let now = new Date();
+let day = now.getDay();
+let hour = now.getHours();
+
+let dayNames = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+document.getElementById("day").innerText = dayNames[day];
+
+let current = "NO CLASS";
+let next = "";
+
+if(timetable[day]){
+  let classes = timetable[day];
+
+  for(let i=0;i<classes.length;i++){
+    let start = parseInt(classes[i][0].split("-")[0]);
+    let end = parseInt(classes[i][0].split("-")[1]);
+
+    if(hour >= start && hour < end){
+      current = classes[i][1];
+      if(classes[i+1]){
+        next = "Next: " + classes[i+1][1];
+      }
+    }
+  }
+}
+
+// SET TEXT
+document.getElementById("current").innerText = current;
+document.getElementById("next").innerText = next;
+document.getElementById("time").innerText = now.toLocaleTimeString();
+
+// SET ICON
+let icon = icons[current] || "default.png";
+document.getElementById("icon").src = icon;
+
+</script>
+
+</body>
+</html>
